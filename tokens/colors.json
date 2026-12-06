@@ -1,0 +1,19 @@
+{
+  "$description": "Sovereign AI Workstation colour tokens (W3C Design Tokens format). PROVISIONAL: values approximate the Quantum Light/Dark theme and must be replaced with the real theme values via scripts/import_kde_colors.py.",
+  "dark": {
+    "bg":      { "$type": "color", "$value": "#0E1116", "$description": "Canvas" },
+    "surface": { "$type": "color", "$value": "#161B22", "$description": "Panels, cards" },
+    "fg":      { "$type": "color", "$value": "#E6EDF3", "$description": "Primary text, boundary stroke" },
+    "muted":   { "$type": "color", "$value": "#8B949E", "$description": "Secondary text" },
+    "core":    { "$type": "color", "$value": "#3DD6D0", "$description": "Local/sovereign compute (accent)" },
+    "token":   { "$type": "color", "$value": "#9D8CFF", "$description": "Tokenized egress (secondary accent)" }
+  },
+  "light": {
+    "bg":      { "$type": "color", "$value": "#F7F8FA", "$description": "Canvas" },
+    "surface": { "$type": "color", "$value": "#FFFFFF", "$description": "Panels, cards" },
+    "fg":      { "$type": "color", "$value": "#0E1116", "$description": "Primary text, boundary stroke" },
+    "muted":   { "$type": "color", "$value": "#57606A", "$description": "Secondary text" },
+    "core":    { "$type": "color", "$value": "#0B7F7A", "$description": "Local/sovereign compute (accent)" },
+    "token":   { "$type": "color", "$value": "#5B47D6", "$description": "Tokenized egress (secondary accent)" }
+  }
+}

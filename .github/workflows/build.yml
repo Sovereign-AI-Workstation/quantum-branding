@@ -1,0 +1,34 @@
+name: build-brand-assets
+
+on:
+  push:
+    branches: [main]
+    paths: ["tokens/**", "scripts/**", "logo/**", ".github/workflows/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin imagemagick fonts-inter fontconfig
+          pip install --user fonttools
+      - name: Regenerate SVGs and verify they match the committed ones
+        run: |
+          python3 scripts/generate.py
+          # Lockups are excluded: their outlined text depends on the Inter version installed.
+          git diff --exit-code -- tokens/colors.css ':(glob)logo/svg/*' ':(exclude,glob)logo/svg/lockup-*' \
+            || { echo "::error::Generated assets drift from tokens. Run scripts/generate.py and commit."; exit 1; }
+      - name: Export rasters
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-assets
+          path: dist/
